@@ -1,0 +1,25 @@
+FROM alpine:latest
+
+WORKDIR /app
+
+RUN apk add --no-cache make
+RUN apk add nano
+
+# минимально нужные пакеты
+RUN apk add --no-cache curl ca-certificates
+
+# установка migrate
+RUN curl -L https://github.com/golang-migrate/migrate/releases/latest/download/migrate.linux-amd64.tar.gz \
+    | tar xz \
+    && mv migrate /usr/local/bin/migrate
+
+# проверка
+RUN migrate -version
+
+COPY ./internal/migrations/ ./internal/migrations/
+COPY ./Makefile .
+COPY ./.env .
+
+CMD ["make", "migrate-up"]
+
+#docker run -it --entrypoint /bin/sh go-image-migrate

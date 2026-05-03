@@ -1,0 +1,363 @@
+version: '3'
+services:
+  go-app:
+    profiles: ["dev"]
+    build: .
+    container_name: go-app
+    environment:
+      DB_HOST: db #переписываем, здесь сильнее
+      DB_PORT: 5432
+
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+      KAFKA1_HOST: kafka1:9092
+      KAFKA2_HOST: kafka2:9092
+      KAFKA3_HOST: kafka3:9092
+
+      OTEL_ENDPOINT_HOST: otel-collector
+
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 9000
+
+      MONGO_HOST: mongo
+      MONGO_PORT: 27017
+    ports:
+      - "3001:3001"
+    image: go-image
+    working_dir: /app
+    command: go run -race ./cmd
+    volumes:
+      - .:/app #Это bind mount, а не volume!!!  просто связка папок, а томом будет считаться
+      # анонимный /app/node_modules, или именованный pgadmin_data, это уже том, и он может храниться локально в
+      # в папке докера, а не в cloud если задать драйвер как cloud, по умолчанию local
+      #- ./node_modules:/app/node_modules - так не работает, потому что node_modules опустошается
+      #- /app/node_modules #поэтому делаем так, чтоб не опустошалось
+    #restart: always
+    depends_on:
+      - db
+      - redis
+      - kafka-ui
+    networks:
+      - default
+      - kafka-net
+      - monitoring
+    labels:
+      logging: "promtail"
+      env: "dev"
+
+  prod:
+    profiles: ["prod"]
+    build: .
+    working_dir: /app
+    command: ./exe_file
+    image: go-image-prod
+    container_name: go-app-prod
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      KAFKA1_HOST: kafka1:9092
+      KAFKA2_HOST: kafka2:9092
+      KAFKA3_HOST: kafka3:9092
+    ports:
+      - "3002:3001"
+    volumes:
+      - ./public:/app/public
+    depends_on:
+      - db
+      - redis
+      - kafka-ui
+    networks:
+      - default
+      - kafka-net
+      - monitoring
+    labels:
+      logging: "promtail"
+      env: "prod"
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile_migrate
+    image: go-image-migrate
+    container_name: go-migrate
+    working_dir: /app
+    environment:
+      DB_HOST: db
+    depends_on:
+      - db
+
+  db:
+    image: postgres
+    container_name: postgres
+    ports:
+      - "5433:5432"
+    environment:
+      #эти переменные можно было бы и положить в .env файл, docker-compose умеет оттуда читать
+      POSTGRES_USER: nurbek
+      POSTGRES_PASSWORD: 123123
+      POSTGRES_DB: cms
+    volumes:
+      - ./_volumes/local_postgresql_data:/var/lib/postgresql/data
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin4
+    ports:
+      - "5000:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: nurbek.nurjanov@mail.ru
+      PGADMIN_DEFAULT_PASSWORD: root
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      #- /var/lib/pgadmin так тоже можно, но это будет уже анонимно
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - ./_volumes/redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight
+    ports:
+      - "5001:5540"   # Веб‑интерфейс RedisInsight
+    volumes:
+      - redisinsight_data:/data
+
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+  kafka1:
+    image: confluentinc/cp-kafka:latest
+    hostname: kafka1
+    container_name: kafka1
+    ports:
+      - "29092:29092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_BROKER_ID: 1
+      KAFKA_PROCESS_ROLES: 'broker,controller'
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka1:9093,2@kafka2:9093,3@kafka3:9093'
+
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093'
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka1:9092,EXTERNAL://localhost:29092'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT'
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+
+      CLUSTER_ID: 'EmptNWtoR4GGWx-BH6nGLQ'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+    volumes:
+      - ./_volumes/kafka1_data:/var/lib/kafka/data
+    networks:
+      - kafka-net
+
+  kafka2:
+    image: confluentinc/cp-kafka:latest
+    hostname: kafka2
+    container_name: kafka2
+    ports:
+      - "29094:29092"
+    environment:
+      KAFKA_NODE_ID: 2
+      KAFKA_BROKER_ID: 2
+      KAFKA_PROCESS_ROLES: 'broker,controller'
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka1:9093,2@kafka2:9093,3@kafka3:9093'
+
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093'
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka2:9092,EXTERNAL://localhost:29094'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT'
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+      CLUSTER_ID: 'EmptNWtoR4GGWx-BH6nGLQ'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+    volumes:
+      - ./_volumes/kafka2_data:/var/lib/kafka/data
+    networks:
+      - kafka-net
+
+  kafka3:
+    image: confluentinc/cp-kafka:latest
+    hostname: kafka3
+    container_name: kafka3
+    ports:
+      - "29096:29092"
+    environment:
+      KAFKA_NODE_ID: 3
+      KAFKA_BROKER_ID: 3
+      KAFKA_PROCESS_ROLES: 'broker,controller'
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka1:9093,2@kafka2:9093,3@kafka3:9093'
+
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093'
+      KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka3:9092,EXTERNAL://localhost:29096'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT'
+
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
+      CLUSTER_ID: 'EmptNWtoR4GGWx-BH6nGLQ'
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+    volumes:
+      - ./_volumes/kafka3_data:/var/lib/kafka/data
+    networks:
+      - kafka-net
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    ports:
+      - "9090:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka1:9092,kafka2:9092,kafka3:9092
+    depends_on:
+      - kafka1
+      - kafka2
+      - kafka3
+    networks:
+      - kafka-net
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    ports:
+      - "4001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - monitoring
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - promtail
+
+  loki: #loki работает 3100 порту в контейнере
+    image: grafana/loki:3.3.2
+    container_name: loki
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes: [ ./_volumes/loki:/loki ]
+    networks:
+      - monitoring
+
+  promtail:
+    image: grafana/promtail:3.3.2
+    container_name: promtail
+    command: -config.file=/etc/promtail/config.yml
+    volumes:
+      - ./conf/promtail.yaml:/etc/promtail/config.yml
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: [ loki ]
+    networks:
+      - monitoring
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./conf/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./_volumes/prometheus_data:/prometheus
+    ports:
+      - "4002:9090" #это чисто чтоб я мог смортеть прометеус графики напрямую
+    networks:
+      - monitoring
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.55
+    container_name: jaeger
+    ports:
+      - "16686:16686"   # Jaeger UI
+
+  otel-collector:
+    image: otel/opentelemetry-collector:0.93.0
+    container_name: otel-collector
+    command: [ "--config=/etc/otel-collector-config.yaml" ]
+    volumes:
+      - ./conf/otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    depends_on:
+      - jaeger
+
+  clickhouse: #docker exec -it clickhouse clickhouse-client --user default --database default --password mysecretpassword
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse
+    ports:
+      - "8123:8123"   # HTTP
+      - "8124:9000"   # Native
+    environment:
+      CLICKHOUSE_PASSWORD: mysecretpassword
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+  dbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: dbeaver
+    ports:
+      - "5002:8978"
+    #restart: unless-stopped
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD} #mongodb://nurbek:123123@localhost:27018/cms
+    ports:
+      - "${MONGO_PORT}:27017"
+    volumes:
+      - ./_volumes/mongo_data:/data/db
+
+
+volumes:
+  pgadmin_data:
+    driver: local
+  portainer_data: #по умолчанию local
+  redisinsight_data: #по умолчанию local
+  grafana_data:
+  clickhouse_data:
+
+networks:
+  kafka-net:
+    driver: bridge
+  monitoring:
+    driver: bridge
+
+# по сети проблем нет, но вот тома, кроме bind и наименованных томов, анонимные /app/node_modules не запускаю
+# он специально закоментирован,но все равно появляются захешированные анонимные тома, чатгпт говорит что
+# если в каком то образе есть VOLUME /var/lib/kafka/data, тогда анонимный том создается
+# пример, Когда в Dockerfile пишут: VOLUME /var/lib/kafka/data
+#это говорит Docker:
+#«Эй, всё, что будет записано в /var/lib/kafka/data внутри контейнера, нужно хранить в отдельном томе, а не прямо внутри контейнера».
+# Bind в образе через докерфайл нельзя делать, VOLUME ./node_modules:/app/node_modules невалиден и контейнер его не поймёт.
+
+# docker volume prune удаляет не используемые, по факту кажется анонимные,
+# docker volume rm $(docker volume ls -q) удалит все без спроса
+
+# docker-compose --profile dev up -d
+# host.docker.internal это хост моей машины

@@ -1,0 +1,31 @@
+[
+  {
+    "insert": "categories",
+    "documents": [
+      {
+        "_id": { "$oid": "65a1f0000000000000000001" },
+        "name": "Electronics",
+        "description": null,
+        "created_at": "2026-01-28T19:36:36.679Z",
+        "updated_at": "2026-01-28T19:36:36.679Z"
+      },
+      {
+        "_id": { "$oid": "65a1f0000000000000000002" },
+        "name": "Books",
+        "description": "",
+        "created_at": "2026-01-28T19:36:36.679Z",
+        "updated_at": "2026-01-28T19:36:36.679Z"
+      },
+      {
+        "_id": { "$oid": "65a1f0000000000000000003" },
+        "name": "Clothing",
+        "description": "Apparel and accessories",
+        "created_at": "2026-01-28T19:36:36.679Z",
+        "updated_at": "2026-01-28T19:36:36.679Z"
+      }
+    ]
+  }
+]
+//ObjectId("65a1f0000000000000000001")
+//"created_at": { "$date": "2024-01-01T00:00:00Z" },
+//"updated_at": { "$date": "2024-01-01T00:00:00Z" }

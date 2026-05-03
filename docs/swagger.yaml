@@ -1,0 +1,1083 @@
+basePath: /
+definitions:
+  github_com_nurbeknurjanov_go-product_internal_adapters_product.ProductInputOptional:
+    properties:
+      description:
+        type: string
+        x-order: "1"
+      name:
+        type: string
+        x-order: "0"
+    type: object
+  github_com_nurbeknurjanov_go-product_internal_adapters_user.UserInput:
+    properties:
+      age:
+        type: integer
+      email:
+        type: string
+      name:
+        type: string
+      password:
+        type: string
+      sex:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.SexType'
+        description: ENUM 1=Male, 2=Female
+      status:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.StatusType'
+        description: ENUM "1"=Enabled, "0"=Disabled
+    type: object
+  github_com_nurbeknurjanov_go-product_internal_adapters_user.UserInputOptional:
+    properties:
+      age:
+        type: integer
+      email:
+        type: string
+      name:
+        type: string
+      sex:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.SexType'
+        description: ENUM 1=Male, 2=Female
+      status:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.StatusType'
+        description: ENUM "1"=Enabled, "0"=Disabled
+    type: object
+  github_com_nurbeknurjanov_go-product_internal_domains.File:
+    properties:
+      createdAt:
+        type: string
+        x-order: "7"
+      data:
+        additionalProperties:
+          type: string
+        type: object
+        x-order: "3"
+      fileName:
+        type: string
+        x-order: "5"
+      id:
+        type: integer
+        x-order: "0"
+      modelId:
+        type: integer
+        x-order: "2"
+      modelName:
+        type: string
+        x-order: "1"
+      originalFileName:
+        type: string
+        x-order: "4"
+      updatedAt:
+        type: string
+        x-order: "8"
+      url:
+        type: string
+        x-order: "6"
+    type: object
+  github_com_nurbeknurjanov_go-product_internal_domains.Product:
+    properties:
+      createdAt:
+        type: string
+        x-order: "4"
+      description:
+        type: string
+        x-order: "2"
+      id:
+        type: integer
+        x-order: "0"
+      image:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.RelFile'
+        x-order: "3"
+      name:
+        type: string
+        x-order: "1"
+      updatedAt:
+        type: string
+        x-order: "5"
+    type: object
+  github_com_nurbeknurjanov_go-product_internal_domains.RelFile:
+    properties:
+      id:
+        type: integer
+      url:
+        type: string
+    type: object
+  github_com_nurbeknurjanov_go-product_internal_domains.SexType:
+    enum:
+    - 0
+    - 1
+    - 2
+    format: int32
+    type: integer
+    x-enum-varnames:
+    - _
+    - SEX_MALE
+    - SEX_FEMALE
+  github_com_nurbeknurjanov_go-product_internal_domains.StatusType:
+    enum:
+    - "1"
+    - "0"
+    type: string
+    x-enum-varnames:
+    - STATUS_ENABLED
+    - STATUS_DISABLED
+  github_com_nurbeknurjanov_go-product_internal_domains.User:
+    properties:
+      age:
+        type: integer
+        x-order: "3"
+      createdAt:
+        type: string
+        x-order: "6"
+      email:
+        type: string
+        x-order: "1"
+      id:
+        type: integer
+        x-order: "0"
+      name:
+        type: string
+        x-order: "2"
+      sex:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.SexType'
+        description: ENUM 1=Male, 2=Female
+        x-order: "4"
+      status:
+        allOf:
+        - $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.StatusType'
+        description: ENUM "1"=Enabled, "0"=Disabled
+        x-order: "5"
+      updatedAt:
+        type: string
+        x-order: "7"
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_auth.LoginInput:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_auth.Tokens:
+    properties:
+      accessToken:
+        type: string
+      refreshToken:
+        type: string
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_db.List-github_com_nurbeknurjanov_go-product_internal_domains_File:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.File'
+        type: array
+      pagination:
+        $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_db.PaginationResponse'
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_db.List-github_com_nurbeknurjanov_go-product_internal_domains_Product:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+        type: array
+      pagination:
+        $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_db.PaginationResponse'
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_db.List-github_com_nurbeknurjanov_go-product_internal_domains_User:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        type: array
+      pagination:
+        $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_db.PaginationResponse'
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_db.PaginationResponse:
+    properties:
+      pageCount:
+        type: integer
+      pageNumber:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse:
+    properties:
+      message:
+        type: string
+        x-order: "0"
+    type: object
+  github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields:
+    properties:
+      code:
+        type: integer
+        x-order: "1"
+      fields:
+        additionalProperties:
+          type: string
+        type: object
+        x-order: "2"
+      message:
+        type: string
+        x-order: "0"
+    type: object
+  internal_controllers_http_profile.MyPasswordInput:
+    properties:
+      currentPassword:
+        type: string
+      newPassword:
+        type: string
+      repeatNewPassword:
+        type: string
+    type: object
+host: localhost:3001
+info:
+  contact: {}
+  description: Product API
+  title: Product API
+  version: "1.0"
+paths:
+  /file:
+    get:
+      consumes:
+      - application/json
+      description: List files
+      parameters:
+      - description: Page number
+        example: 0
+        in: query
+        name: pageNumber
+        type: integer
+      - description: Page size
+        example: 12
+        in: query
+        name: pageSize
+        type: integer
+      - description: ID
+        in: query
+        name: id
+        type: integer
+      - description: Name
+        in: query
+        name: name
+        type: string
+      - description: Description
+        in: query
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_db.List-github_com_nurbeknurjanov_go-product_internal_domains_File'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: ListFiles
+      tags:
+      - files
+    post:
+      consumes:
+      - multipart/form-data
+      description: Create file with file
+      parameters:
+      - description: Model name
+        in: formData
+        name: modelName
+        required: true
+        type: string
+      - description: Model ID
+        in: formData
+        name: modelId
+        required: true
+        type: integer
+      - description: Data JSON
+        in: formData
+        name: data
+        type: string
+      - description: File
+        in: formData
+        name: file
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.File'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: CreateFile
+      tags:
+      - files
+  /file/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete file
+      parameters:
+      - description: ID of file
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.File'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: DeleteFile
+      tags:
+      - files
+    get:
+      consumes:
+      - application/json
+      description: Get file
+      parameters:
+      - description: ID of file
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.File'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: GetFile
+      tags:
+      - files
+  /guest/get-access-token:
+    get:
+      consumes:
+      - application/json
+      description: Get access token
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - RefreshTokenHeaderName: []
+      summary: GetAccessToken
+      tags:
+      - guest
+  /guest/login:
+    post:
+      consumes:
+      - application/json
+      description: Login
+      parameters:
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_auth.LoginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_auth.Tokens'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: Login
+      tags:
+      - guest
+  /guest/signup:
+    post:
+      consumes:
+      - application/json
+      description: Signup
+      parameters:
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_adapters_user.UserInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_auth.Tokens'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: Signup
+      tags:
+      - guest
+  /product:
+    get:
+      consumes:
+      - application/json
+      description: List products
+      parameters:
+      - description: Page number
+        example: 0
+        in: query
+        name: pageNumber
+        type: integer
+      - description: Page size
+        example: 12
+        in: query
+        name: pageSize
+        type: integer
+      - description: ID
+        in: query
+        name: id
+        type: integer
+      - description: Name
+        in: query
+        name: name
+        type: string
+      - description: Description
+        in: query
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_db.List-github_com_nurbeknurjanov_go-product_internal_domains_Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: ListProducts
+      tags:
+      - products
+    post:
+      consumes:
+      - application/json
+      description: Create product
+      parameters:
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: CreateProduct
+      tags:
+      - products
+  /product/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete product
+      parameters:
+      - description: ID of product
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: DeleteProduct
+      tags:
+      - products
+    get:
+      consumes:
+      - application/json
+      description: Get product
+      parameters:
+      - description: ID of product
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: GetProduct
+      tags:
+      - products
+    put:
+      consumes:
+      - application/json
+      description: Update product
+      parameters:
+      - description: ID of product
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_adapters_product.ProductInputOptional'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: UpdateProduct
+      tags:
+      - products
+  /product/create-with-file:
+    post:
+      consumes:
+      - multipart/form-data
+      description: Create product with file
+      parameters:
+      - description: Name
+        in: formData
+        name: name
+        required: true
+        type: string
+      - description: Description
+        in: formData
+        name: description
+        required: true
+        type: string
+      - description: Image file
+        in: formData
+        name: file
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.Product'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      summary: CreateProductWithFile
+      tags:
+      - products
+  /profile:
+    get:
+      consumes:
+      - application/json
+      description: Get profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: GetProfile
+      tags:
+      - profile
+    post:
+      consumes:
+      - application/json
+      description: Update my profile
+      parameters:
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_adapters_user.UserInputOptional'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: UpdateMyProfile
+      tags:
+      - profile
+  /profile/update-password:
+    put:
+      consumes:
+      - application/json
+      description: Update my password
+      parameters:
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/internal_controllers_http_profile.MyPasswordInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: UpdateMyPassword
+      tags:
+      - profile
+  /user:
+    get:
+      consumes:
+      - application/json
+      description: List users
+      parameters:
+      - description: Page number
+        example: 0
+        in: query
+        name: pageNumber
+        type: integer
+      - description: Page size
+        example: 12
+        in: query
+        name: pageSize
+        type: integer
+      - description: ID
+        in: query
+        name: id
+        type: integer
+      - description: Name
+        in: query
+        name: name
+        type: string
+      - description: Sex(Male=1, Female=2)
+        enum:
+        - 1
+        - 2
+        in: query
+        name: sex
+        type: integer
+      - description: Status(Enabled=1, Disabled=0)
+        enum:
+        - "1"
+        - "2"
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_db.List-github_com_nurbeknurjanov_go-product_internal_domains_User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: ListUsers
+      tags:
+      - users
+    post:
+      consumes:
+      - application/json
+      description: Create user
+      parameters:
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_adapters_user.UserInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: CreateUser
+      tags:
+      - users
+  /user/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete user
+      parameters:
+      - description: ID of user
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: DeleteUser
+      tags:
+      - users
+    get:
+      consumes:
+      - application/json
+      description: Get user
+      parameters:
+      - description: ID of user
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: GetUser
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Update user
+      parameters:
+      - description: ID of user
+        example: 1
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: body params
+        in: body
+        name: inputBody
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_adapters_user.UserInputOptional'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_internal_domains.User'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponseWithFields'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_nurbeknurjanov_go-product_pkg_render.ErrorResponse'
+      security:
+      - AccessTokenHeaderName: []
+      summary: UpdateUser
+      tags:
+      - users
+securityDefinitions:
+  AccessTokenHeaderName:
+    in: header
+    name: Authorization
+    type: apiKey
+  RefreshTokenHeaderName:
+    in: header
+    name: RefreshToken
+    type: apiKey
+swagger: "2.0"

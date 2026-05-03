@@ -1,0 +1,10 @@
+.idea
+public/uploads/product
+_volumes/kafka1_data
+_volumes/kafka2_data
+_volumes/kafka3_data
+_volumes/local_postgresql_data
+_volumes/redis_data
+_volumes/loki
+_volumes/prometheus_data
+_volumes/mongo_data
