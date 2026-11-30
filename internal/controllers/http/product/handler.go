@@ -17,7 +17,7 @@ func NewProductHttpHandler(params Params) *ProductHttpHandler {
 }
 
 func (h *ProductHttpHandler) Register(r *chi.Mux, middlewares ...func(http.Handler) http.Handler) {
-	r.Route("/product", func(r chi.Router) {
+	r.Route("/products", func(r chi.Router) {
 		r.Use(otel.TraceMiddleware(domains.TracerName))
 		r.Post("/", h.Create())
 		r.Get("/", h.List())

@@ -9,7 +9,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
-func toEntity(req *proto.CreateRequest) *domains.Product {
+func toEntity(req *proto.CreateProductRequest) *domains.Product {
 	i := &domains.Product{
 		Name:        req.Name,
 		Description: req.Description,
@@ -17,7 +17,7 @@ func toEntity(req *proto.CreateRequest) *domains.Product {
 	return i
 }
 
-func toInputOptional(req *proto.UpdateRequest) *productRepo.ProductInputOptional {
+func toInputOptional(req *proto.UpdateProductRequest) *productRepo.ProductInputOptional {
 	var RawDescription json.RawMessage
 
 	if req.Description != nil {

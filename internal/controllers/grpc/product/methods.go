@@ -8,7 +8,7 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-func (h *ProductGrpcHandler) Create(ctx context.Context, req *product.CreateRequest) (*product.Product, error) {
+func (h *ProductGrpcHandler) Create(ctx context.Context, req *product.CreateProductRequest) (*product.Product, error) {
 	m := toEntity(req)
 
 	if err := productHttp.ValidateEntity(ctx, m); err != nil {
@@ -31,7 +31,7 @@ func (h *ProductGrpcHandler) Create(ctx context.Context, req *product.CreateRequ
 	return toProto(m), nil
 }
 
-func (h *ProductGrpcHandler) Get(ctx context.Context, req *product.GetRequest) (*product.Product, error) {
+func (h *ProductGrpcHandler) Get(ctx context.Context, req *product.GetProductRequest) (*product.Product, error) {
 	ID := int(req.Id)
 	m, err := h.productSvc.Get(ctx, ID)
 	if err != nil {
@@ -42,26 +42,27 @@ func (h *ProductGrpcHandler) Get(ctx context.Context, req *product.GetRequest) (
 	return res, nil
 }
 
-func (h *ProductGrpcHandler) Update(ctx context.Context, req *product.UpdateRequest) (*product.Product, error) {
-	i := toInputOptional(req)
+func (h *ProductGrpcHandler) Update(ctx context.Context, req *product.UpdateProductRequest) (*product.Product, error) {
+	ID := int(req.Id)
+	data := toInputOptional(req)
 
-	if err := productHttp.ValidateInputOptional(ctx, i); err != nil {
+	if err := productHttp.ValidateInputOptional(ctx, data); err != nil {
 		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 
-	m, err := h.productSvc.Get(ctx, 9)
+	m, err := h.productSvc.Get(ctx, ID)
 	if err != nil {
 		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 
-	if err := h.productSvc.Update(ctx, m, i); err != nil {
+	if err := h.productSvc.Update(ctx, m, data); err != nil {
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 
 	return toProto(m), nil
 }
 
-func (h *ProductGrpcHandler) Delete(ctx context.Context, req *product.DeleteRequest) (*product.Product, error) {
+func (h *ProductGrpcHandler) Delete(ctx context.Context, req *product.DeleteProductRequest) (*product.Product, error) {
 	ID := int(req.Id)
 	m, err := h.productSvc.Get(ctx, ID)
 	if err != nil {

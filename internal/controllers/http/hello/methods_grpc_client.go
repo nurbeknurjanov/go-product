@@ -13,7 +13,7 @@ func (h *HelloHttpHandler) GetProductGrpcClient() http.HandlerFunc {
 		id := chi.URLParam(r, "id")
 		ID, _ := strconv.Atoi(id)
 
-		response, err := h.pgc.Get(r.Context(), &grpcProduct.GetRequest{Id: int64(ID)})
+		response, err := h.pgc.Get(r.Context(), &grpcProduct.GetProductRequest{Id: int64(ID)})
 		if err != nil {
 			render.Error(w, r, err, http.StatusInternalServerError)
 			return

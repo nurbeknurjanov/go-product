@@ -522,6 +522,8 @@ github.com/nurbeknurjanov/go-product-proto v0.1.0 h1:WE8OBfMMrLFRqZfbVnURb/k2+n8
 github.com/nurbeknurjanov/go-product-proto v0.1.0/go.mod h1:kv+RjkV8ZHELsaBW1Xg7AKqQXf5T+mjd3Le+sTRIVj4=
 github.com/nurbeknurjanov/go-product-proto v0.1.1 h1:KsebAoAvVr0zZ8BbF3Fj8RUukJbU+XOHtS4bgyWNxB8=
 github.com/nurbeknurjanov/go-product-proto v0.1.1/go.mod h1:JL4dWQ5v6Cf22h27CKBzpdnl7ISftIQUjGiSLgmh/jg=
+github.com/nurbeknurjanov/go-product-proto v0.1.2 h1:AFQhmCAmgbIF7682DtbXJYhtHPsgOcLpucILMyOyNGg=
+github.com/nurbeknurjanov/go-product-proto v0.1.2/go.mod h1:JL4dWQ5v6Cf22h27CKBzpdnl7ISftIQUjGiSLgmh/jg=
 github.com/oklog/oklog v0.3.2/go.mod h1:FCV+B7mhrz4o+ueLpx+KqkyXRGMWOYEvfiXtdGtbWGs=
 github.com/oklog/run v1.0.0/go.mod h1:dlhp/R75TPv97u0XWUtDeV/lRKWPKSdTuV0TZvrmrQA=
 github.com/olekukonko/tablewriter v0.0.0-20170122224234-a0225b3f23b5/go.mod h1:vsDQFd/mU46D+Z4whnwzcISnGGzXWMclvtLoiIKAKIo=

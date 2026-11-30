@@ -15,7 +15,7 @@ func NewUserHttpHandler(params Params) *UserHttpHandler {
 }
 
 func (h *UserHttpHandler) Register(r chi.Router, ownerMiddleware func(http.Handler) http.Handler, middlewares ...func(http.Handler) http.Handler) {
-	r.With(middlewares...).Route("/user", func(r chi.Router) {
+	r.With(middlewares...).Route("/users", func(r chi.Router) {
 		r.Post("/", h.Create())
 		r.Get("/", h.List())
 		r.With(ownerMiddleware).Get("/{id}", h.Get())
