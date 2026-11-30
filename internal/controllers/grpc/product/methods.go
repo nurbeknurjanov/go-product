@@ -53,7 +53,7 @@ func (h *ProductGrpcHandler) Update(ctx context.Context, req *product.UpdateProd
 
 	m, err := h.productSvc.Get(ctx, ID)
 	if err != nil {
-		return nil, status.Error(codes.InvalidArgument, fmt.Errorf("get product %w", err).Error())
+		return nil, status.Error(codes.InvalidArgument, fmt.Errorf("get product id:%d %w", ID, err).Error())
 	}
 
 	if err := h.productSvc.Update(ctx, m, data); err != nil {
