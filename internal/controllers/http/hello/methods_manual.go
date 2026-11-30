@@ -30,7 +30,40 @@ func (h *HelloHttpHandler) Manual() http.HandlerFunc {
 		fmt.Println(string(bodyBytes)) //name=alan
 		*/
 
-		//file, handler, err := r.FormFile("myfile")
+		/*reader, header, _ := r.FormFile("file")
+		reader, _ = header.Open() // не надо еще один открывать
+		defer reader.Close()
+		wf, _ := os.Create(header.Filename)
+		defer wf.Close()
+		io.Copy(wf, reader)
+
+		r.ParseMultipartForm(10 << 20)
+		header := r.MultipartForm.File["file"][0]
+		reader, _ := header.Open()
+		defer reader.Close()
+		wf, _ := os.Create(header.Filename)
+		defer wf.Close()
+		io.Copy(wf, reader)
+		value := r.MultipartForm.Value["name"][0]
+		w.Write([]byte(value))
+
+		reader, _ := r.MultipartReader()
+		for {
+			part, err := reader.NextPart()
+			if err == io.EOF {
+				break
+			}
+			if part.FileName() != "" {
+				wf, _ := os.Create(part.FileName())
+				defer wf.Close()
+				io.Copy(wf, part)
+			} else {
+				b, _ := io.ReadAll(part)
+				w.Write(b)
+			}
+			part.Close()
+		}
+		*/
 
 		//render.Text(w, "hei hei", http.StatusOK)
 		render.JSON(w, m, http.StatusOK)

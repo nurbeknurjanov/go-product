@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/confluentinc/confluent-kafka-go/v2/kafka"
+	//"github.com/segmentio/kafka-go"
 )
 
 const (

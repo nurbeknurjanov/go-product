@@ -12,12 +12,30 @@ func init5() {
 //echo 123 | go run play1.go
 
 /*
-	он читает и выходит из \n
-	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("Введите текст: ")
-	text, _ := reader.ReadString('\n')
-	fmt.Println("Вы ввели:", text)*/
+	fr, _ := os.Open("1.txt")
+	reader := bufio.NewReader(fr)
+	for {
+		text, err := reader.ReadString('\n')
+		if err == io.EOF {
+			break
+		}
+		fmt.Print(text)
+	}
 
+
+	fr, _ := os.Open("1.txt")
+	scanner := bufio.NewScanner(fr)
+	for scanner.Scan() {
+		fmt.Println(scanner.Text())
+	}
+
+	fw, _ := os.Create("2.txt")
+	writer := bufio.NewWriter(fw)
+	writer.WriteString("Hi")
+	writer.Flush()
+	writer.WriteString("Hello")
+	writer.Flush()
+*/
 /*
 readers
 os.Open
@@ -27,7 +45,6 @@ bytes.NewBufferString
 strings.NewReader
 bytes.NewReader(bytes)
 req.Body io.ReadCloser!
-res.Body io.ReadCloser!
 os.Stdin!
 
 bufio.NewReader - обертка
@@ -36,7 +53,7 @@ bufio.NewScanner - оберт\x00\x00\x00ка
 writers
 os.OpenFile
 os.Create
-bytes.Buffer
+bytes.Buffer buf.Reset()
 strings.Builder
 os.Stdout!!!
 http.ResponseWriter!
