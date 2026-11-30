@@ -2,6 +2,7 @@ package product
 
 import (
 	"context"
+	"fmt"
 	"github.com/nurbeknurjanov/go-product-proto/gen/product"
 	productHttp "github.com/nurbeknurjanov/go-product/internal/controllers/http/product"
 	"google.golang.org/grpc/codes"
@@ -47,16 +48,16 @@ func (h *ProductGrpcHandler) Update(ctx context.Context, req *product.UpdateProd
 	data := toInputOptional(req)
 
 	if err := productHttp.ValidateInputOptional(ctx, data); err != nil {
-		return nil, status.Error(codes.InvalidArgument, err.Error())
+		return nil, status.Error(codes.InvalidArgument, fmt.Errorf("validate input data %w", err).Error())
 	}
 
 	m, err := h.productSvc.Get(ctx, ID)
 	if err != nil {
-		return nil, status.Error(codes.InvalidArgument, err.Error())
+		return nil, status.Error(codes.InvalidArgument, fmt.Errorf("get product %w", err).Error())
 	}
 
 	if err := h.productSvc.Update(ctx, m, data); err != nil {
-		return nil, status.Error(codes.Internal, err.Error())
+		return nil, status.Error(codes.Internal, fmt.Errorf("update product %w", err).Error())
 	}
 
 	return toProto(m), nil
