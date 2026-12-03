@@ -1,20 +1,22 @@
 package common
 
 import (
-	grpcCommon "github.com/nurbeknurjanov/go-product-proto/gen/common"
+	//commonv1 "github.com/nurbeknurjanov/go-product-proto/gen/common"
+	//v2 в пути нет потому что относительная генерация была
+	"github.com/nurbeknurjanov/go-product-proto/gen/common"
 	"google.golang.org/grpc"
 )
 
 type CommonGrpcHandler struct {
-	grpcCommon.UnimplementedCommonServiceServer
+	commonv1.UnimplementedCommonServiceServer
 }
 
-var _ grpcCommon.CommonServiceServer = (*CommonGrpcHandler)(nil)
+var _ commonv1.CommonServiceServer = (*CommonGrpcHandler)(nil)
 
 func NewCommonGrpcHandler() *CommonGrpcHandler {
 	return &CommonGrpcHandler{}
 }
 
 func (h *CommonGrpcHandler) Register(grpcServer *grpc.Server) {
-	grpcCommon.RegisterCommonServiceServer(grpcServer, h)
+	commonv1.RegisterCommonServiceServer(grpcServer, h)
 }
