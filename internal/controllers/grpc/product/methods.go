@@ -4,7 +4,9 @@ import (
 	"context"
 	"fmt"
 	"github.com/nurbeknurjanov/go-product-proto/gen/product"
+	productAdapter "github.com/nurbeknurjanov/go-product/internal/adapters/product"
 	productHttp "github.com/nurbeknurjanov/go-product/internal/controllers/http/product"
+	"github.com/nurbeknurjanov/go-product/pkg/db"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -75,4 +77,19 @@ func (h *ProductGrpcHandler) Delete(ctx context.Context, req *product.DeleteProd
 	}
 
 	return toProto(m), nil
+}
+
+func (h *ProductGrpcHandler) List(ctx context.Context, req *product.ListProductsRequest) (*product.ListProductsResponse, error) {
+	list := &product.ListProductsResponse{}
+	models, err := h.productSvc.List(ctx, &productAdapter.ProductFilter{
+		Name: req.Name,
+	}, &db.Sort{}, &db.PaginationRequest{PageSize: 12})
+	if err != nil {
+		return nil, status.Error(codes.Internal, err.Error())
+	}
+	for _, m := range models.List {
+		protoModel := toProto(m)
+		list.Products = append(list.Products, protoModel)
+	}
+	return list, nil
 }

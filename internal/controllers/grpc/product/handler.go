@@ -11,7 +11,7 @@ type ProductGrpcHandler struct {
 	productSvc *product.ProductService
 }
 
-var _ grpcProduct.ProductsServiceServer = &ProductGrpcHandler{}
+var _ grpcProduct.ProductsServiceServer = (*ProductGrpcHandler)(nil)
 
 func NewProductGrpcHandler(params Params) *ProductGrpcHandler {
 	return &ProductGrpcHandler{
