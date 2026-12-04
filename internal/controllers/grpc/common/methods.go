@@ -22,6 +22,7 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 
 	//произвольное JSON-подобное значение: число, строка, bool, null, список, объект
 	anyGoValue, _ := structpb.NewValue(map[string]any{"name": "Nurbek"})
+	//anyGoValue, _ := structpb.NewValue(1)
 
 	//structVar, _ := structpb.NewStruct(map[string]any{"name": "Nurbek"})
 	//anyGoValue := structpb.NewStructValue(structVar)
@@ -68,22 +69,29 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 
 func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
 	fmt.Println("m.Id", m.Id)
+	fmt.Println("m.Id2", m.Id2)
+	fmt.Println("m.Id3", m.Id3)
+	fmt.Println("m.Id4", m.Id4)
+
 	fmt.Println("m.Person.Name", m.Person.Name)
-	a, err := m.A.UnmarshalNew()
+
+	anyProto, err := m.AnyProto.UnmarshalNew()
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "поле a: %v", err)
 	}
-	fmt.Println("Token", a.(*commonv1.TokenResponse).Token)
+	fmt.Println("Token", anyProto.(*commonv1.TokenResponse).Token)
+
 	fmt.Println("Status", m.Status)
 	fmt.Println("time", m.Time)
 
-	ma := m.M.AsMap()
-	fmt.Println("key1", ma["key1"])
-	fmt.Println("key2", ma["key2"])
-	fmt.Println("key3", ma["key3"])
-	fmt.Println("nested", ma["nested"])
+	fmt.Println("AnyGoValue name->", m.AnyGoValue.AsInterface().(map[string]any)["name"])
+	fmt.Println("AnyGoValue", m.AnyGoValue.GetKind().(*structpb.Value_StructValue).StructValue)
+	fmt.Println("AnyGoValue name", m.AnyGoValue.GetKind().(*structpb.Value_StructValue).StructValue.Fields["name"])
 
-	/*case *wrapperspb.StringValue:
-	fmt.Println("string:", v.GetValue())*/
+	jsonMap := m.JsonValue.AsMap()
+	fmt.Println("map", jsonMap)
+	fmt.Println("map map", jsonMap["map"])
+	fmt.Println("map debug", jsonMap["debug"])
+
 	return m, nil
 }
