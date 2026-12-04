@@ -13,10 +13,6 @@ import (
 	"time"
 )
 
-type Person struct {
-	Name string
-}
-
 func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*commonv1.HelloMessage, error) {
 	anyProto, _ := anypb.New(&commonv1.TokenResponse{Token: "hello token nurbek"})
 
@@ -97,19 +93,39 @@ func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMes
 
 	return m, nil
 }
+
+type Person struct {
+	Name string
+	Age  int64
+}
+
 func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage) (*commonv1.TestMessage, error) {
-	fmt.Println("m.Id", i.Id)
-	fmt.Println("Name", i.Name)
+	resp := commonv1.TestMessage{}
+	resp.Id = i.Id
+	str := "Mr " + i.GetName()
+	resp.Name = &str
+	//fmt.Println("Name1", i.Name)      //nil or address
+	//fmt.Println("Name2", i.GetName()) //"" or "Nurbek"
 
-	fmt.Println("m.Person.Name", i.GetPerson().GetName())
-	fmt.Println("m.Person.Age", i.GetPerson().GetAge())
+	//fmt.Println("m.Person.Name", i.GetPerson().GetName())
+	//fmt.Println("m.Person.Age1", i.GetPerson().Age) // то же самое nil and 0
+	//fmt.Println("m.Person.Age2", i.GetPerson().GetAge())
 
-	fmt.Println("Status", i.Status)
+	age := i.GetPerson().GetAge()
+	person := &commonv1.Person{
+		Name: i.GetPerson().GetName(),
+		Age:  &age,
+	}
+	person.Name = "Mr " + person.Name
+	resp.Person = person
+
+	/*fmt.Println("Status", i.Status)
 	fmt.Println("Status check active", i.Status == commonv1.Status_STATUS_ACTIVE)
-	fmt.Println("Status check 1", i.Status == 1)
-	fmt.Println("time", i.Time)
+	fmt.Println("Status check 1", i.Status == 1)*/
 
-	fmt.Println("arr", i.Arr)
+	//fmt.Println("time", i.Time)
+	resp.Time = timestamppb.New(time.Now())
+	resp.Arr = append(i.Arr, 10, 20, 30)
 
 	return i, nil
 }
