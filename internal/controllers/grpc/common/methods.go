@@ -2,6 +2,7 @@ package common
 
 import (
 	"context"
+	"fmt"
 	"github.com/nurbeknurjanov/go-product-proto/gen/common"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -17,13 +18,26 @@ type Person struct {
 }
 
 func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*commonv1.HelloMessage, error) {
-	a, _ := anypb.New(&commonv1.TokenResponse{Token: "hello token"})
+	anyProto, _ := anypb.New(&commonv1.TokenResponse{Token: "hello token nurbek"})
 
 	//произвольное JSON-подобное значение: число, строка, bool, null, список, объект
-	b := structpb.NewStringValue("true")
-	//b := structpb.NewStringValue("hello")
+	anyGoValue, _ := structpb.NewValue(map[string]any{"name": "Nurbek"})
 
-	m, err := structpb.NewStruct(map[string]any{
+	//structVar, _ := structpb.NewStruct(map[string]any{"name": "Nurbek"})
+	//anyGoValue := structpb.NewStructValue(structVar)
+
+	//anyGoValue := structpb.NewStringValue("true")
+	/*anyGoValue := structpb.NewListValue(&structpb.ListValue{
+		Values: []*structpb.Value{
+			structpb.NewStringValue("true"),
+		},
+	})*/
+	/*list, _ := structpb.NewList([]any{1, "2"})
+	anyGoValue := structpb.NewListValue(list)*/
+
+	var _ *structpb.Value = anyGoValue
+
+	jsonValue, err := structpb.NewStruct(map[string]any{
 		"map":   "object",
 		"debug": true,
 	})
@@ -37,16 +51,39 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 		Name: "Nurbek",
 	}
 	p.Name = "Aida"
+
 	return &commonv1.HelloMessage{
-		Id:     int32(1),
-		Id2:    int64(2),
-		Id3:    float64(3.3), //double
-		Id4:    float32(4.4), //float
-		A:      a,
-		B:      b,
-		M:      m,
-		Status: commonv1.Status_STATUS_ACTIVE,
-		Time:   t,
-		Person: &p,
+		Id:         int32(1),
+		Id2:        int64(2),
+		Id3:        float64(3.3), //double
+		Id4:        float32(4.4), //float
+		AnyProto:   anyProto,
+		AnyGoValue: anyGoValue,
+		JsonValue:  jsonValue,
+		Status:     commonv1.Status_STATUS_ACTIVE,
+		Time:       t,
+		Person:     &p,
 	}, nil
+}
+
+func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
+	fmt.Println("m.Id", m.Id)
+	fmt.Println("m.Person.Name", m.Person.Name)
+	a, err := m.A.UnmarshalNew()
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "поле a: %v", err)
+	}
+	fmt.Println("Token", a.(*commonv1.TokenResponse).Token)
+	fmt.Println("Status", m.Status)
+	fmt.Println("time", m.Time)
+
+	ma := m.M.AsMap()
+	fmt.Println("key1", ma["key1"])
+	fmt.Println("key2", ma["key2"])
+	fmt.Println("key3", ma["key3"])
+	fmt.Println("nested", ma["nested"])
+
+	/*case *wrapperspb.StringValue:
+	fmt.Println("string:", v.GetValue())*/
+	return m, nil
 }
