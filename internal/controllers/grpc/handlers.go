@@ -1,7 +1,7 @@
 package grpc
 
 import (
-	common "github.com/nurbeknurjanov/go-product/internal/controllers/grpc/common"
+	"github.com/nurbeknurjanov/go-product/internal/controllers/grpc/common"
 	"github.com/nurbeknurjanov/go-product/internal/controllers/grpc/product"
 	"github.com/nurbeknurjanov/go-product/internal/use_cases"
 	grpcServer "github.com/nurbeknurjanov/go-product/pkg/server/grpc"
