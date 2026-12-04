@@ -124,7 +124,7 @@ func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage
 	fmt.Println("Status check 1", i.Status == 1)*/
 
 	//fmt.Println("time", i.Time)
-	//resp.Time = timestamppb.New(time.Now())
+	resp.Time = timestamppb.New(time.Now())
 	resp.Arr = append(i.Arr, 10, 20, 30)
 
 	return resp, nil
