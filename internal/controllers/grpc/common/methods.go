@@ -82,6 +82,8 @@ func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMes
 	fmt.Println("Token", anyProto.(*commonv1.TokenResponse).Token)
 
 	fmt.Println("Status", m.Status)
+	fmt.Println("Status check active", m.Status == commonv1.Status_STATUS_ACTIVE)
+	fmt.Println("Status check 1", m.Status == 1)
 	fmt.Println("time", m.Time)
 
 	fmt.Println("AnyGoValue name->", m.AnyGoValue.AsInterface().(map[string]any)["name"])
@@ -95,3 +97,43 @@ func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMes
 
 	return m, nil
 }
+
+/*
+{
+    "id": 1,
+    "id2": "2",
+    "id3": 3.3,
+    "id4": 4.400000095367432,
+    "anyProto": {
+        "type_url": "type.googleapis.com/common.v1.TokenResponse",
+        "value": "ChJoZWxsbyB0b2tlbiBudXJiZWs="
+    },
+    "anyGoValue": {
+        "struct_value": {
+            "fields": {
+                "name": {
+                    "string_value": "Nurbek1"
+                }
+            }
+        }
+    },
+    "jsonValue": {
+        "fields": {
+            "map": {
+                "string_value": "object"
+            },
+            "debug": {
+                "bool_value": true
+            }
+        }
+    },
+    "status": "STATUS_ACTIVE",
+    "time": {
+        "seconds": "1796376104",
+        "nanos": 656176978
+    },
+    "person": {
+        "name": "Aida"
+    }
+}
+*/
