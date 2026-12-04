@@ -99,13 +99,18 @@ func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMes
 }
 func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage) (*commonv1.TestMessage, error) {
 	fmt.Println("m.Id", i.Id)
+	fmt.Println("Name", i.Name)
 
 	fmt.Println("m.Person.Name", i.GetPerson().GetName())
+	fmt.Println("m.Person.Age", i.GetPerson().GetAge())
 
 	fmt.Println("Status", i.Status)
 	fmt.Println("Status check active", i.Status == commonv1.Status_STATUS_ACTIVE)
 	fmt.Println("Status check 1", i.Status == 1)
 	fmt.Println("time", i.Time)
+
+	fmt.Println("arr", i.Arr)
+
 	return i, nil
 }
 
