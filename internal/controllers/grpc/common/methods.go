@@ -102,8 +102,8 @@ type Person struct {
 func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage) (*commonv1.TestMessage, error) {
 	resp := &commonv1.TestMessage{}
 	resp.Id = i.Id
-	str := "Mr " + i.GetName()
-	resp.Name = &str
+	str := "Mr " + i.GetSurName()
+	resp.SurName = &str
 	//fmt.Println("Name1", i.Name)      //nil or address
 	//fmt.Println("Name2", i.GetName()) //"" or "Nurbek"
 
