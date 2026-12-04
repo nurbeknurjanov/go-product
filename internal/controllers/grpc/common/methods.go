@@ -100,7 +100,7 @@ func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMes
 func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage) (*commonv1.TestMessage, error) {
 	fmt.Println("m.Id", i.Id)
 
-	fmt.Println("m.Person.Name", i.Person.Name)
+	fmt.Println("m.Person.Name", i.GetPerson().GetName())
 
 	fmt.Println("Status", i.Status)
 	fmt.Println("Status check active", i.Status == commonv1.Status_STATUS_ACTIVE)
