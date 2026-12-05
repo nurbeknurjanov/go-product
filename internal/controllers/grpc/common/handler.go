@@ -5,7 +5,7 @@ import (
 	//v2 в пути нет потому что относительная генерация была
 	"context"
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
-	"github.com/nurbeknurjanov/go-product-proto/gen/common"
+	"github.com/nurbeknurjanov/go-product-proto/gen/common/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"log"

@@ -3,7 +3,7 @@ package common
 import (
 	"context"
 	"fmt"
-	"github.com/nurbeknurjanov/go-product-proto/gen/common"
+	"github.com/nurbeknurjanov/go-product-proto/gen/common/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/anypb"
@@ -14,7 +14,7 @@ import (
 )
 
 func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*commonv1.HelloMessage, error) {
-	anyProto, _ := anypb.New(&commonv1.TokenResponse{Token: "hello token nurbek"})
+	anyProtoValue, _ := anypb.New(&commonv1.GetAccessTokenResponse{Token: "hello token nurbek"})
 
 	//произвольное JSON-подобное значение: число, строка, bool, null, список, объект
 	anyGoValue, _ := structpb.NewValue(map[string]any{"name": "Nurbek"})
@@ -50,48 +50,42 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 	p.Name = "Aida"
 
 	return &commonv1.HelloMessage{
-		Id:         int32(1),
-		Id2:        int64(2),
-		Id3:        float64(3.3), //double
-		Id4:        float32(4.4), //float
-		AnyProto:   anyProto,
-		AnyGoValue: anyGoValue,
-		JsonValue:  jsonValue,
-		Status:     commonv1.Status_STATUS_ACTIVE,
-		Time:       t,
-		Person:     &p,
+		Id:            int32(1),
+		Id2:           int64(2),
+		Id3:           float64(3.3), //double
+		Id4:           float32(4.4), //float
+		AnyProtoValue: anyProtoValue,
+		AnyGoValue:    anyGoValue,
+		JsonValue:     jsonValue,
+		Status:        commonv1.Status_STATUS_ACTIVE,
+		Time:          t,
+		Person:        &p,
 	}, nil
 }
 
-func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, m *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
-	fmt.Println("m.Id", m.Id)
-	fmt.Println("m.Id2", m.Id2)
-	fmt.Println("m.Id3", m.Id3)
-	fmt.Println("m.Id4", m.Id4)
+func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, m *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
+	resp := &commonv1.HelloMessage{}
+	resp.Id = m.GetId()
+	resp.Id2 = m.Id2
+	resp.Id3 = m.Id3
+	resp.Id4 = m.Id4
+	resp.Name = new(string)
+	*resp.Name = "Nurbek"
 
-	fmt.Println("m.Person.Name", m.Person.Name)
-
-	anyProto, err := m.AnyProto.UnmarshalNew()
+	anyProto, err := m.AnyProtoValue.UnmarshalNew()
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "поле a: %v", err)
 	}
-	fmt.Println("Token", anyProto.(*commonv1.TokenResponse).Token)
+	fmt.Println("Token", anyProto.(*commonv1.GetAccessTokenResponse).Token)
 
-	fmt.Println("Status", m.Status)
-	fmt.Println("Status check active", m.Status == commonv1.Status_STATUS_ACTIVE)
-	fmt.Println("Status check 1", m.Status == 1)
-	fmt.Println("time", m.Time)
+	resp.AnyProtoValue = m.AnyProtoValue
+	resp.AnyGoValue = m.AnyGoValue
+	resp.JsonValue = m.JsonValue
+	resp.Status = m.Status
+	resp.Time = m.Time
+	resp.Person = m.Person
 
-	fmt.Println("AnyGoValue name->", m.AnyGoValue.AsInterface().(map[string]any)["name"])
-	fmt.Println("AnyGoValue", m.AnyGoValue.GetKind().(*structpb.Value_StructValue).StructValue)
-	fmt.Println("AnyGoValue name", m.AnyGoValue.GetKind().(*structpb.Value_StructValue).StructValue.Fields["name"])
-
-	jsonMap := m.JsonValue.AsMap()
-	fmt.Println("map", jsonMap)
-	fmt.Println("map map", jsonMap["map"])
-	fmt.Println("map debug", jsonMap["debug"])
-
-	return m, nil
+	return resp, nil
 }
 
 type Person struct {
