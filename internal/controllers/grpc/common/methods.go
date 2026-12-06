@@ -74,6 +74,8 @@ func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.Hel
 	*resp.Name = "Mr " + i.GetName()
 	//*resp.Name = "Mr " + *i.Name
 
+	//return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: %v", "Плохое")
+
 	/*anyProtoValue, err := i.AnyProtoValue.UnmarshalNew()
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: %v", err)
@@ -97,8 +99,9 @@ func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.Hel
 	resp.Time = i.Time
 	resp.Person = i.Person
 
-	anyGoValue := structpb.NewStringValue("Halk")
+	anyGoValue := structpb.NewStringValue("Halk" + i.AnyGoValue.AsInterface().(map[string]any)["name"].(string))
 	resp.AnyGoValue = anyGoValue
+	//resp.AnyGoValue = structpb.NewStringValue("Halk")
 	return resp, nil
 }
 
@@ -177,3 +180,11 @@ func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage
     }
 }
 */
+
+/*
+400 status code
+{
+"code": 3,
+"message": "поле AnyProtoValue: Плохое",
+"details": []
+}*/
