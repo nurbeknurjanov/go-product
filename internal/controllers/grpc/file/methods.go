@@ -14,7 +14,7 @@ func (s *FileGrpcHandler) UploadFile(ctx context.Context, req *file.UploadFileRe
 		return nil, status.Error(codes.InvalidArgument, "empty file")
 	}
 	name := filepath.Base(req.Name)
-	if err := os.WriteFile(filepath.Join("uploads", name), req.Data, 0644); err != nil {
+	if err := os.WriteFile(filepath.Join("public/uploads", name), req.Data, 0644); err != nil {
 		return nil, status.Error(codes.Internal, err.Error())
 	}
 	return &file.UploadFileResponse{Id: name, Size: int64(len(req.Data))}, nil
@@ -22,7 +22,7 @@ func (s *FileGrpcHandler) UploadFile(ctx context.Context, req *file.UploadFileRe
 
 func (s *FileGrpcHandler) GetFile(ctx context.Context, req *file.GetFileRequest) (*file.GetFileResponse, error) {
 	name := filepath.Base(req.Name)
-	data, err := os.ReadFile(filepath.Join("uploads", name))
+	data, err := os.ReadFile(filepath.Join("public/uploads", name))
 	if err != nil {
 		return nil, status.Error(codes.NotFound, err.Error())
 	}
