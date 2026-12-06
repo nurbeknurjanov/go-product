@@ -169,7 +169,7 @@ func main() {
 	})
 
 	grpcHandlers := grpc.NewGrpcHandlers(grpc.Params{Services: services})
-	grpcServer := serverGrpc.NewGrpcServer(serverGrpc.Params{
+	grpcServer := serverGrpc.NewGrpcServer(ctx, serverGrpc.Params{
 		Handlers: grpcHandlers,
 		Port:     cfg.GrpcServer.Port,
 		WebPort:  cfg.GrpcServer.WebPort,

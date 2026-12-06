@@ -35,8 +35,8 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 	var _ *structpb.Value = anyGoValue
 
 	jsonValue, err := structpb.NewStruct(map[string]any{
-		"map":   "object",
-		"debug": true,
+		"name":   "Nurbek2",
+		"active": true,
 	})
 	if err != nil {
 		return nil, status.Error(codes.Internal, err.Error())
@@ -66,14 +66,15 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
 	resp := &commonv1.HelloMessage{}
 	resp.Id = i.GetId()
-	resp.Id2 = i.Id2
+	resp.Id2 = 2
+	//resp.Id2 = i.Id2
 	resp.Id3 = i.Id3
 	resp.Id4 = i.Id4
 	resp.Name = new(string)
 	*resp.Name = "Mr " + i.GetName()
 	//*resp.Name = "Mr " + *i.Name
 
-	anyProtoValue, err := i.AnyProtoValue.UnmarshalNew()
+	/*anyProtoValue, err := i.AnyProtoValue.UnmarshalNew()
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: %v", err)
 	}
@@ -83,10 +84,10 @@ func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.Hel
 		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: ожидался common.v1.GetAccessTokenResponse, получен %s", anyProtoValue.ProtoReflect().Descriptor().FullName())
 	}
 	fmt.Println("Token", tokenResp.Token)
-	resp.AnyProtoValue = i.AnyProtoValue
+	resp.AnyProtoValue = i.AnyProtoValue*/
 
-	resp.AnyGoValue = i.AnyGoValue
-	fmt.Println("any go value", resp.AnyGoValue.AsInterface().(map[string]any)["name"])
+	/*resp.AnyGoValue = i.AnyGoValue
+	fmt.Println("any go value", resp.AnyGoValue.AsInterface().(map[string]any)["name"])*/
 
 	resp.JsonValue = i.JsonValue
 	jsonValue := i.GetJsonValue().AsMap()
@@ -96,6 +97,8 @@ func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.Hel
 	resp.Time = i.Time
 	resp.Person = i.Person
 
+	anyGoValue := structpb.NewStringValue("Halk")
+	resp.AnyGoValue = anyGoValue
 	return resp, nil
 }
 

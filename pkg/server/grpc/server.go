@@ -4,9 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/improbable-eng/grpc-web/go/grpcweb"
+	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"github.com/sirupsen/logrus"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 	"net"
 	"net/http"
 	"time"
@@ -19,31 +20,23 @@ type GrpcServer struct {
 	logger     *logrus.Entry
 }
 
-func NewGrpcServer(params Params) *GrpcServer {
+func NewGrpcServer(ctx context.Context, params Params) *GrpcServer {
 	grpcServer := grpc.NewServer()
 
+	//HTTP gateway на :params.WebPort — проксирует в gRPC :params.Port
+	mux := runtime.NewServeMux()
+	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
+
 	for _, h := range params.Handlers {
-		h.Register(grpcServer)
+		if err := h.Register(ctx, grpcServer, params.Port, mux, opts); err != nil {
+			panic(fmt.Errorf("failed to register handler: %w", err))
+		}
 	}
 
-	// оборачиваем grpcServer для gRPC-Web
-	wrappedGrpc := grpcweb.WrapServer(grpcServer,
-		grpcweb.WithOriginFunc(func(origin string) bool {
-			// return origin == "http://localhost:3000"
-			return true
-		}),
-	)
 	httpServer := &http.Server{
-		Addr: ":" + params.WebPort,
-		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			if wrappedGrpc.IsGrpcWebRequest(r) || wrappedGrpc.IsAcceptableGrpcCorsRequest(r) {
-				wrappedGrpc.ServeHTTP(w, r)
-			} else {
-				w.WriteHeader(http.StatusNotFound)
-			}
-		}),
+		Addr:    ":" + params.WebPort,
+		Handler: mux,
 	}
-
 	return &GrpcServer{
 		grpcServer: grpcServer,
 		httpServer: httpServer,
