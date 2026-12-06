@@ -63,7 +63,7 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 	}, nil
 }
 
-func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, i *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
+func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
 	resp := &commonv1.HelloMessage{}
 	resp.Id = i.GetId()
 	resp.Id2 = i.Id2
@@ -73,20 +73,25 @@ func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, i *commonv1.HelloMes
 	*resp.Name = "Mr " + i.GetName()
 	//*resp.Name = "Mr " + *i.Name
 
-	anyProto, err := i.AnyProtoValue.UnmarshalNew()
+	anyProtoValue, err := i.AnyProtoValue.UnmarshalNew()
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue2: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: %v", err)
 	}
 	//в Any может лежать любой зарегистрированный тип, поэтому проверяем, а не кастуем напрямую
-	tokenResp, ok := anyProto.(*commonv1.GetAccessTokenResponse)
+	tokenResp, ok := anyProtoValue.(*commonv1.GetAccessTokenResponse)
 	if !ok {
-		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: ожидался common.v1.GetAccessTokenResponse, получен %s", anyProto.ProtoReflect().Descriptor().FullName())
+		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: ожидался common.v1.GetAccessTokenResponse, получен %s", anyProtoValue.ProtoReflect().Descriptor().FullName())
 	}
 	fmt.Println("Token", tokenResp.Token)
-
 	resp.AnyProtoValue = i.AnyProtoValue
+
 	resp.AnyGoValue = i.AnyGoValue
+	fmt.Println("any go value", resp.AnyGoValue.AsInterface().(map[string]any)["name"])
+
 	resp.JsonValue = i.JsonValue
+	jsonValue := i.GetJsonValue().AsMap()
+	fmt.Println("json value", jsonValue["name"])
+
 	resp.Status = i.Status
 	resp.Time = i.Time
 	resp.Person = i.Person
