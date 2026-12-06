@@ -185,6 +185,23 @@ func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage
 */
 
 /*
+{
+    "id3": "333",
+    "id4": 444,
+    "name":"Nurbek3",
+    "anyGoValue":"Go go go",
+    "jsonValue": {
+        "name": "Nurbek4"
+    },
+    "status": "STATUS_ACTIVE",
+    "time": "2026-12-06T12:34:56Z",
+    "person": {
+        "name": "Nurbek",
+        "age": 40
+    },
+    "arr": [1, 2, 3]
+}
+
 400 status code
 {
 "code": 3,
