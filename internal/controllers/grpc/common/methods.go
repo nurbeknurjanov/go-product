@@ -99,9 +99,12 @@ func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, i *commonv1.Hel
 	resp.Time = i.Time
 	resp.Person = i.Person
 
-	anyGoValue := structpb.NewStringValue("Halk" + i.AnyGoValue.AsInterface().(map[string]any)["name"].(string))
-	resp.AnyGoValue = anyGoValue
+	//anyGoValue := structpb.NewStringValue("Halk" + i.AnyGoValue.AsInterface().(map[string]any)["name"].(string))
+	resp.AnyGoValue = i.AnyGoValue
 	//resp.AnyGoValue = structpb.NewStringValue("Halk")
+
+	//fmt.Println(i.Arr == nil)
+	resp.Arr = append(i.Arr, 10, 20, 30)
 	return resp, nil
 }
 
