@@ -63,27 +63,33 @@ func (h *CommonGrpcHandler) GetHello(ctx context.Context, _ *emptypb.Empty) (*co
 	}, nil
 }
 
-func (h *CommonGrpcHandler) GetTheSameHello(ctx context.Context, m *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
+func (h *CommonGrpcHandler) GetTheSame(ctx context.Context, i *commonv1.HelloMessage) (*commonv1.HelloMessage, error) {
 	resp := &commonv1.HelloMessage{}
-	resp.Id = m.GetId()
-	resp.Id2 = m.Id2
-	resp.Id3 = m.Id3
-	resp.Id4 = m.Id4
+	resp.Id = i.GetId()
+	resp.Id2 = i.Id2
+	resp.Id3 = i.Id3
+	resp.Id4 = i.Id4
 	resp.Name = new(string)
-	*resp.Name = "Nurbek"
+	*resp.Name = "Mr " + i.GetName()
+	//*resp.Name = "Mr " + *i.Name
 
-	anyProto, err := m.AnyProtoValue.UnmarshalNew()
+	anyProto, err := i.AnyProtoValue.UnmarshalNew()
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "поле a: %v", err)
+		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue2: %v", err)
 	}
-	fmt.Println("Token", anyProto.(*commonv1.GetAccessTokenResponse).Token)
+	//в Any может лежать любой зарегистрированный тип, поэтому проверяем, а не кастуем напрямую
+	tokenResp, ok := anyProto.(*commonv1.GetAccessTokenResponse)
+	if !ok {
+		return nil, status.Errorf(codes.InvalidArgument, "поле AnyProtoValue: ожидался common.v1.GetAccessTokenResponse, получен %s", anyProto.ProtoReflect().Descriptor().FullName())
+	}
+	fmt.Println("Token", tokenResp.Token)
 
-	resp.AnyProtoValue = m.AnyProtoValue
-	resp.AnyGoValue = m.AnyGoValue
-	resp.JsonValue = m.JsonValue
-	resp.Status = m.Status
-	resp.Time = m.Time
-	resp.Person = m.Person
+	resp.AnyProtoValue = i.AnyProtoValue
+	resp.AnyGoValue = i.AnyGoValue
+	resp.JsonValue = i.JsonValue
+	resp.Status = i.Status
+	resp.Time = i.Time
+	resp.Person = i.Person
 
 	return resp, nil
 }
@@ -130,8 +136,8 @@ func (h *CommonGrpcHandler) GetTest(ctx context.Context, i *commonv1.TestMessage
     "id2": "2",
     "id3": 3.3,
     "id4": 4.400000095367432,
-    "anyProto": {
-        "type_url": "type.googleapis.com/common.v1.TokenResponse",
+    "anyProtoValue": {
+        "type_url": "type.googleapis.com/common.v1.GetAccessTokenResponse",
         "value": "ChJoZWxsbyB0b2tlbiBudXJiZWs="
     },
     "anyGoValue": {
